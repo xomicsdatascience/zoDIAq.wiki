@@ -20,11 +20,12 @@ This file contains all Spectra-Spectra Match (SSM) results from the baseline com
 * Peak(Query): The total number of peaks in the query spectrum.
 * Peaks(Library): The total number of peaks in the library spectrum used in the comparison.
 * shared: The number of peaks that matched between spectra (m/z values within the chosen tolerance) and were therefore used in calculating the cosine similarity score.
-* ionCount: The sum of query intensities for matched peaks.
+* ionCount: The sum of query intensities for matched peaks. Note that only peaks whose m/z value was greater than the precursor m/z were included in this sum, as smaller peaks are more likely to overlap with peaks from other libraries.
 * CompensationVoltage: The compensation voltage used to generate the query spectrum. This field is only filled for DISPA data and left blank for DIA data.
 * totalWindowWidth: m/z window width around the precursor m/z used to generate the ms2 query spectrum.
 * MaCC_Score: The Match Count and Cosine (MaCC) score unique to the CsoDIAq package. Score is calculated by taking the cosine similarity score (cosine) and multiplying it by the 5th root of the number of matched peaks (shared), as in the following equation:
 `cosine * shared**0.2`
+* exclude_num: The number of peaks whose m/z value is less than the precursor m/z. This indicates the number of peaks that were excluded from the ionCount sum.
 
 ## CsoDIAq-file[#]_[input query file name tag]_spectralFDR.csv
 
@@ -42,11 +43,12 @@ This file is exactly the same as the CsoDIAq-file[#]_[input query file name tag]
 * Peak(Query): The total number of peaks in the query spectrum.
 * Peaks(Library): The total number of peaks in the library spectrum used in the comparison.
 * shared: The number of peaks that matched between spectra (m/z values within the chosen tolerance) and were therefore used in calculating the cosine similarity score.
-* ionCount: The sum of query intensities for matched peaks.
+* ionCount: The sum of query intensities for matched peaks. Note that only peaks whose m/z value was greater than the precursor m/z were included in this sum, as smaller peaks are more likely to overlap with peaks from other libraries.
 * CompensationVoltage: The compensation voltage used to generate the query spectrum. This field is only filled for DISPA data and left blank for DIA data.
 * totalWindowWidth: m/z window width around the precursor m/z used to generate the ms2 query spectrum.
 * MaCC_Score: The Match Count and Cosine (MaCC) score unique to the CsoDIAq package. Score is calculated by taking the cosine similarity score (cosine) and multiplying it by the 5th root of the number of matched peaks (shared), as in the following equation:
 `cosine * shared**0.2`
+* exclude_num: The number of peaks whose m/z value is less than the precursor m/z. This indicates the number of peaks that were excluded from the ionCount sum.
 * spectralFDR: FDR value of the match when sorted by MaCC Score.
 
 ## CsoDIAq-file[#]_[input query file name tag]_peptideFDR.csv
@@ -65,11 +67,12 @@ This file is derived from the CsoDIAq-file[#]_[input query file name tag].csv fi
 * Peak(Query): The total number of peaks in the query spectrum.
 * Peaks(Library): The total number of peaks in the library spectrum used in the comparison.
 * shared: The number of peaks that matched between spectra (m/z values within the chosen tolerance) and were therefore used in calculating the cosine similarity score.
-* ionCount: The sum of query intensities for matched peaks.
+* ionCount: The sum of query intensities for matched peaks. Note that only peaks whose m/z value was greater than the precursor m/z were included in this sum, as smaller peaks are more likely to overlap with peaks from other libraries.
 * CompensationVoltage: The compensation voltage used to generate the query spectrum. This field is only filled for DISPA data and left blank for DIA data.
 * totalWindowWidth: m/z window width around the precursor m/z used to generate the ms2 query spectrum.
 * MaCC_Score: The Match Count and Cosine (MaCC) score unique to the CsoDIAq package. Score is calculated by taking the cosine similarity score (cosine) and multiplying it by the 5th root of the number of matched peaks (shared), as in the following equation:
 `cosine * shared**0.2`
+* exclude_num: The number of peaks whose m/z value is less than the precursor m/z. This indicates the number of peaks that were excluded from the ionCount sum.
 * peptideFDR: FDR value of the match when sorted by MaCC Score. Differs from spectralFDR because FDR was calculated after filtering to unique peptides.
 
 ## CsoDIAq-file[#]_[input query file name tag]_proteinFDR.csv
@@ -88,11 +91,12 @@ This file is derived from the CsoDIAq-file[#]_[input query file name tag]_peptid
 * Peak(Query): The total number of peaks in the query spectrum.
 * Peaks(Library): The total number of peaks in the library spectrum used in the comparison.
 * shared: The number of peaks that matched between spectra (m/z values within the chosen tolerance) and were therefore used in calculating the cosine similarity score.
-* ionCount: The sum of query intensities for matched peaks.
+* ionCount: The sum of query intensities for matched peaks. Note that only peaks whose m/z value was greater than the precursor m/z were included in this sum, as smaller peaks are more likely to overlap with peaks from other libraries.
 * CompensationVoltage: The compensation voltage used to generate the query spectrum. This field is only filled for DISPA data and left blank for DIA data.
 * totalWindowWidth: m/z window width around the precursor m/z used to generate the ms2 query spectrum.
 * MaCC_Score: The Match Count and Cosine (MaCC) score unique to the CsoDIAq package. Score is calculated by taking the cosine similarity score (cosine) and multiplying it by the 5th root of the number of matched peaks (shared), as in the following equation:
 `cosine * shared**0.2`
+* exclude_num: The number of peaks whose m/z value is less than the precursor m/z. This indicates the number of peaks that were excluded from the ionCount sum.
 * peptideFDR: FDR value of the match when sorted by MaCC Score. Differs from spectralFDR because FDR was calculated after filtering to unique peptides.
 * leadingProtein: The new protein group derived from [the IDPicker algorithm](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2810655/). The IDPicker algorithm identifies proteins likely represented by peptides identified by CsoDIAq. This is different from the value in the 'protein' column, as that represents **all** proteins that contain the given peptide, not just ones identified as being likely represented in the identification data.
 * proteinCosineScore: Of possibly multiple identified peptides that map to a given protein, the highest cosine similarity score is chosen as a representative cosine score for the leading protein group.
@@ -115,11 +119,12 @@ File contents can change depending whether or not protein inference was used in 
 * Peak(Query): The total number of peaks in the query spectrum.
 * Peaks(Library): The total number of peaks in the library spectrum used in the comparison.
 * shared: The number of peaks that matched between spectra (m/z values within the chosen tolerance) and were therefore used in calculating the cosine similarity score.
-* ionCount: The sum of query intensities for matched peaks.
+* ionCount: The sum of query intensities for matched peaks. Note that only peaks whose m/z value was greater than the precursor m/z were included in this sum, as smaller peaks are more likely to overlap with peaks from other libraries.
 * CompensationVoltage: The compensation voltage used to generate the query spectrum. This field is only filled for DISPA data and left blank for DIA data.
 * totalWindowWidth: m/z window width around the precursor m/z used to generate the ms2 query spectrum.
 * MaCC_Score: The Match Count and Cosine (MaCC) score unique to the CsoDIAq package. Score is calculated by taking the cosine similarity score (cosine) and multiplying it by the 5th root of the number of matched peaks (shared), as in the following equation:
 `cosine * shared**0.2`
+* exclude_num: The number of peaks whose m/z value is less than the precursor m/z. This indicates the number of peaks that were excluded from the ionCount sum.
 * peptideFDR: FDR value of the match when sorted by MaCC Score. Differs from spectralFDR because FDR was calculated after filtering to unique peptides.
 
 ------------- only included when proteins are targeted -------------
